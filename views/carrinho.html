@@ -30,6 +30,28 @@
         .empty-state { text-align: center; padding: 80px 20px; background: #fff; border-radius: 16px; border: 1px dashed #cbd5e0; }
         .empty-state h2 { color: #1a202c; margin-bottom: 10px; font-size: 1.8rem;}
         .empty-state p { color: #718096; font-size: 1.1rem; margin-bottom: 25px; }
+
+        /* Novos estilos para o botão de Finalizar Compra */
+        .cart-summary {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #edf2f7;
+            text-align: right; /* Alinha o botão à direita */
+        }
+        .btn-finalizar {
+            background-color: #0b806b;
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-finalizar:hover { background-color: #086b58; }
     </style>
 </head>
 <body>
@@ -47,6 +69,7 @@
         <h2 class="section-title">Meu Carrinho ({{ total_carrinho|default(0) }} itens)</h2>
 
         {% if livros_carrinho %}
+
             {% for livro in livros_carrinho %}
             <div class="cart-item">
                 <img class="cart-cover" src="{{ livro.capa }}" alt="Capa do livro">
@@ -57,11 +80,18 @@
                 </div>
             </div>
             {% endfor %}
+
+            <div class="cart-summary">
+                <button class="btn-finalizar" onclick="alert('Funcionalidade de pagamento simulada! Compra finalizada com sucesso.')">
+                    Finalizar Compra
+                </button>
+            </div>
+
         {% else %}
             <div class="empty-state">
                 <h2>Seu carrinho está vazio!</h2>
                 <p>Explore nosso catálogo e adicione os livros que deseja ler.</p>
-                <a href="/" style="background: #0b806b; color: #fff; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 600;">Explorar Livros</a>
+                <a href="/" style="background: #0b806b; color: #fff; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Explorar Livros</a>
             </div>
         {% endif %}
     </main>
